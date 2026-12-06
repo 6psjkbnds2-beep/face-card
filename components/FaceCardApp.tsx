@@ -136,7 +136,7 @@ export function FaceCardApp() {
             <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 max-w-sm w-full space-y-3">
               <h3 className="text-sm font-bold uppercase">Unlock More Scans & Blueprint</h3>
               {!sharedBonus && <button onClick={() => { setScansLeft(scansLeft + 1); setSharedBonus(true); localStorage.setItem("fc_scans", String(scansLeft + 1)); localStorage.setItem("fc_shared", "true"); setShowModal(false); }} className="w-full py-3 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold uppercase flex items-center justify-center gap-2"><Share2 className="w-4 h-4" /> Share (+1 Free Scan)</button>}
-              <button onClick={() => alert("Connect Stripe Link ($4.99)")} className="w-full py-3 rounded-xl bg-white text-black text-xs font-bold uppercase">Unlock Full Blueprint ($4.99)</button>
+              <button onClick={() => window.location.href="https://stripe.com"} className="w-full py-3 rounded-xl bg-white text-black text-xs font-bold uppercase">Unlock Full Blueprint ($4.99)</button>
               <button onClick={() => { setIsUnlocked(true); setScansLeft(99); localStorage.setItem("fc_unlocked", "true"); setShowModal(false); }} className="w-full py-1 text-[11px] text-emerald-400 underline">[Dev Test] Demo Unlock All</button>
               <button onClick={() => setShowModal(false)} className="text-xs text-zinc-500 block mx-auto">Close</button>
             </div>
