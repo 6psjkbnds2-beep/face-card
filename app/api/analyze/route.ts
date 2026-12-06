@@ -4,7 +4,7 @@ import { normalizeAnalysis } from "@/lib/normalize";
 import { ANALYSIS_SYSTEM, analysisUserText } from "@/lib/server/prompt";
 import { VisionError, visionJson } from "@/lib/server/vision";
 
-export const runtime = "nodejs";
+
 export const maxDuration = 60;
 
 function release(images: string[] | null) {

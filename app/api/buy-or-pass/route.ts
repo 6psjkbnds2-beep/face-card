@@ -4,7 +4,7 @@ import { BUY_PASS_SYSTEM, buyPassUserText } from "@/lib/server/prompt";
 import { VisionError, visionJson } from "@/lib/server/vision";
 import type { BuyPassContext } from "@/lib/types";
 
-export const runtime = "nodejs";
+
 export const maxDuration = 60;
 
 function clip(value: unknown, max: number) {
