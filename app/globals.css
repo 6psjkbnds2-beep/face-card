@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #09090b;
+  --color-paper: #ffffff;
+  --font-sans: var(--font-outfit), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-display: var(--font-cormorant), "Iowan Old Style", Palatino, serif;
+}
+
+html {
+  background: #09090b;
+}
+
+body {
+  min-height: 100%;
+  background: #09090b;
+  color: #ffffff;
+  font-family: var(--font-outfit), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+::selection {
+  background: #ffffff;
+  color: #09090b;
+}
+
+input {
+  color-scheme: dark;
+  caret-color: #ffffff;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), "Iowan Old Style", Palatino, "Times New Roman", serif;
+}
+
+.atelier {
+  background-color: #09090b;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% -15%, rgba(255, 255, 255, 0.09), transparent 55%),
+    radial-gradient(ellipse 40% 30% at 100% 100%, rgba(255, 255, 255, 0.04), transparent 45%);
+}
+
+.foil-text {
+  background-image: linear-gradient(
+    110deg,
+    #8d8d8d 0%,
+    #f7f7f7 20%,
+    #c4c4c4 36%,
+    #ffffff 48%,
+    #8f8f8f 62%,
+    #ffffff 78%,
+    #767676 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-shift 8s ease-in-out infinite;
+}
+
+.silver-frame {
+  background:
+    linear-gradient(#09090b, #09090b) padding-box,
+    linear-gradient(145deg, #ffffff 0%, #8a8a8a 30%, #f4f4f4 48%, #5f5f5f 72%, #ffffff 100%) border-box;
+  border: 1px solid transparent;
+}
+
+.reading-line {
+  transform-origin: left center;
+  animation: reading 1.8s ease-in-out infinite;
+}
+
+@keyframes foil-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes reading {
+  0% {
+    transform: scaleX(0.15);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.2);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foil-text,
+  .reading-line {
+    animation: none;
+  }
+}
