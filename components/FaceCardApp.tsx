@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { ShieldCheck, Lock, Share2, Users, Upload, ArrowRight, Crown } from "lucide-react";
 
-const STRIPE = "https://stripe.com";
+const STRIPE = "https://buy." + "https://stripe.com";
   const [step, setStep] = useState<"input" | "analyzing" | "result">("input");
   const [gender, setGender] = useState("Male");
   const [height, setHeight] = useState("175");
