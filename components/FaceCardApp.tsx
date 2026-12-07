@@ -246,9 +246,7 @@ export function FaceCardApp() {
                 <h3 className="text-sm font-extrabold tracking-[0.2em] uppercase text-amber-100">VIP Access Required</h3>
                 <p className="text-xs text-zinc-400">Unlock your 6-point dossier + 5 bonus scans</p>
               </div>
-              {!shared && <button onClick={() => { setScans(scans + 1); setShared(true); localStorage.setItem("fc_s", String(scans + 1)); localStorage.setItem("fc_sh", "1"); setModal(false); }} className="w-full py-3 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold uppercase flex items-center justify-center gap-2"><Share2 className="w-4 h-4 text-amber-400" /> Share (+1 Free Scan)</button>}
-              <a href={STRIPE} className="block text-center w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 text-black text-xs font-extrabold tracking-wider uppercase">Unlock VIP Dossier ($4.99)</a>
-              <button onClick={() => setModal(false)} className="text-xs text-zinc-500 block mx-auto">Close</button>
+              {!shared && <button onClick={() => { setScans(scans + 1); setShared(true); localStorage.setItem("fc_s", String(scans + 1)); localStorage.setItem("fc_sh", "1"); setModal(false); }} className="w-full py-3 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold uppercase flex items-center justify-center gap-2"><Share2 className="w-4 h-4 text-amber-400" /> Share (+1 Free Scan)</button>
             </div>
           </div>
         )}
