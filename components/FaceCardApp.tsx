@@ -240,13 +240,13 @@ export function FaceCardApp() {
         )}
 
         {modal && (
-            <div className="bg-zinc-950 border border-amber-500/40 rounded-3xl p-6 max-w-sm w-full space-y-4">
-              <div className="text-center space-y-1">
-                <Crown className="w-7 h-7 text-amber-400 mx-auto" />
-                <h3 className="text-sm font-extrabold tracking-[0.2em] uppercase text-amber-100">VIP Access Required</h3>
-                <p className="text-xs text-zinc-400">Unlock your 6-point dossier + 5 bonus scans</p>
-              </div>
-              {!shared && <button onClick={() => { setScans(scans + 1); setShared(true); localStorage.setItem("fc_s", String(scans + 1)); localStorage.setItem("fc_sh", "1"); setModal(false); }} className="w-full py-3 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold uppercase flex items-center justify-center gap-2"><Share2 className="w-4 h-4 text-amber-400" /> Share (+1 Free Scan)</button>
+          <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-5 z-50">
+            <div className="bg-zinc-950 border border-amber-500/40 rounded-3xl p-6 max-w-sm w-full space-y-4 text-center">
+              <Crown className="w-7 h-7 text-amber-400 mx-auto" />
+              <h3 className="text-sm font-black tracking-[0.2em] uppercase text-amber-100">VIP Access Required</h3>
+              <p className="text-xs text-zinc-400">Unlock your 6-point dossier + 5 bonus scans</p>
+              <a href={STRIPE} className="block w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 text-black text-xs font-black tracking-wider uppercase">Unlock VIP Dossier ($4.99)</a>
+              <button onClick={() => setModal(false)} className="text-xs text-zinc-500">Close</button>
             </div>
           </div>
         )}
