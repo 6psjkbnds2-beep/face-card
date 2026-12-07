@@ -1,66 +1,28 @@
 import { NextResponse } from "next/server";
-import { assertProfile, ProfileError } from "@/lib/body";
-import { normalizeAnalysis } from "@/lib/normalize";
-import { ANALYSIS_SYSTEM, analysisUserText } from "@/lib/server/prompt";
-import { VisionError, visionJson } from "@/lib/server/vision";
 
-
-export const maxDuration = 60;
-
-function release(images: string[] | null) {
-  if (!images) return;
-  for (let index = 0; index < images.length; index += 1) images[index] = "";
-  images.length = 0;
-}
-
-function isImageData(value: string) {
-  return /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(value) && value.length < 2_500_000;
-}
-
-export async function POST(request: Request) {
-  let images: string[] | null = null;
+export async function POST(req: Request) {
   try {
-    const body = (await request.json()) as { images?: unknown; profile?: unknown };
-    if (!Array.isArray(body.images)) {
-      return NextResponse.json({ error: "Provide 1–2 photos." }, { status: 400 });
-    }
-    images = body.images.filter((item): item is string => typeof item === "string");
-    body.images = null;
+    const { gender, height, weight, desiredVibe, targetMuse, images } = await req.json();
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) return NextResponse.json({ error: "Missing key" }, { status: 500 });
 
-    if (images.length < 1 || images.length > 2 || images.some((image) => !isImageData(image))) {
-      return NextResponse.json(
-        { error: "Use 1–2 JPEG, PNG, or WebP photos." },
-        { status: 400 },
-      );
+    const prompt = "Luxury VIP stylist AI for FACE CARD. Analyze Gender=" + gender + ", Height=" + height + "cm, Weight=" + weight + "kg, Vibe=" + desiredVibe + ", Target=" + (targetMuse || "None") + ". Return ONLY JSON: { cardStatus: string, currentScore: number, potentialScore: number, aiVerdict: string, personalColor: { season: string, bestMetal: string }, naturalStyleMuse: { name: string, match: number }, targetMuseMatch: " + (targetMuse ? "{ match: number }" : "null") + ", styleArchetype: string, iconicHouses: string[], lockedStylistBlueprint: { silhouetteAndFitRecipe: string, barberOrderCard: string, makeupAndGroomingGuide: string, strictAvoidList: string, sevenDayGlowUp: string, targetMuseBridge: string } }";
+
+    const content: any[] = [{ type: "text", text: prompt }];
+    if (Array.isArray(images)) {
+      images.slice(0, 2).forEach((u: string) => {
+        if (u) content.push({ type: "image_url", image_url: { url: u, detail: "low" } });
+      });
     }
 
-    const profile = assertProfile(body.profile);
-    const raw = await visionJson({
-      images,
-      system: ANALYSIS_SYSTEM,
-      userText: analysisUserText(profile, images.length),
+    const r = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },
+      body: JSON.stringify({ model: "gpt-4o-mini", response_format: { type: "json_object" }, messages: [{ role: "user", content }], max_tokens: 750 })
     });
-    const analysis = normalizeAnalysis(raw, profile.targetMuse);
-    return NextResponse.json(analysis, { headers: { "Cache-Control": "no-store" } });
-  } catch (error) {
-    if (error instanceof ProfileError) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-    if (error instanceof VisionError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
-    }
-    if (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")) {
-      return NextResponse.json(
-        { error: "The reading timed out. Your photos were discarded." },
-        { status: 504 },
-      );
-    }
-    return NextResponse.json(
-      { error: "The reading failed. Your photos were discarded." },
-      { status: 502 },
-    );
-  } finally {
-    release(images);
-    images = null;
+    const d = await r.json();
+    return NextResponse.json({ result: JSON.parse(d.choices?.[0]?.message?.content || "{}") });
+  } catch (e: any) {
+    return NextResponse.json({ error: e.message }, { status: 500 });
   }
 }

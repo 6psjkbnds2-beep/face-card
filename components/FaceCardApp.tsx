@@ -56,7 +56,7 @@ export function FaceCardApp() {
   const r = resData || {}; const bp = r.lockedStylistBlueprint || {};
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white font-sans pb-16">
+    <div className="min-h-screen bg-[#050507] text-white font-sans pb-16">
       <div className="bg-zinc-900 border-b border-zinc-800 px-4 py-2 text-center text-[11px] text-zinc-300 flex items-center justify-center gap-1.5">
         <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" /><span>100% Private: Photos are analyzed in-memory and deleted immediately.</span>
       </div>
@@ -67,7 +67,7 @@ export function FaceCardApp() {
       <main className="max-w-md mx-auto px-5">
         {step === "input" && (
           <div className="space-y-4">
-            <div className="p-5 rounded-2xl border border-zinc-800 bg-zinc-950 space-y-3">
+            <div className="p-5 rounded-2xl border border-amber-500/40 bg-gradient-to-b from-zinc-900 to-zinc-950 shadow-[0_0_40px_rgba(212,175,55,0.15)] space-y-3">
               <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Step 01 • Proportions & Target</p>
               <div className="grid grid-cols-3 gap-2">
                 {["Male", "Female", "Non-binary"].map((g) => (<button key={g} onClick={() => setGender(g)} className={"py-2 text-xs rounded-lg border " + (gender === g ? "bg-white text-black font-bold" : "bg-zinc-900 text-zinc-400 border-zinc-800")}>{g}</button>))}
@@ -76,29 +76,29 @@ export function FaceCardApp() {
                 <input type="number" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="Height (cm)" className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm" />
                 <input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="Weight (kg)" className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm" />
               </div>
-              <select value={vibe} onChange={(e) => setVibe(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2.5 text-sm"><option>Parisian Mode</option><option>Minimal Luxury</option><option>Old Money</option><option>Streetwear</option></select>
+              <select value={vibe} onChange={(e) => setVibe(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2.5 text-sm"><option>Parisian Mode</option><option>Minimal Luxury</option><option>Old Money</option><option>K-Pop Idol</option><option>Clean Aesthetic</option><option>Streetwear</option><option>Y2K / Cyber</option></select>
               <input type="text" placeholder="Target Muse (e.g. Timothée Chalamet, Jennie)" value={targetMuse} onChange={(e) => setTargetMuse(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm" />
             </div>
-            <div className="p-5 rounded-2xl border border-zinc-800 bg-zinc-950 space-y-2">
+            <div className="p-5 rounded-2xl border border-amber-500/40 bg-gradient-to-b from-zinc-900 to-zinc-950 space-y-2">
               <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Step 02 • Face / Outfit Photo</p>
               <label className="flex flex-col items-center justify-center border border-dashed border-zinc-700 rounded-xl p-6 cursor-pointer bg-zinc-900/40">
                 {img ? <img src={img} alt="Preview" className="h-36 object-cover rounded-lg" /> : <><Upload className="w-6 h-6 text-zinc-400 mb-1" /><span className="text-xs text-zinc-300">Tap to Upload Photo (Deleted Immediately)</span></>}
                 <input type="file" accept="image/*" onChange={onFile} className="hidden" />
               </label>
             </div>
-            <button onClick={analyze} className="w-full py-4 rounded-xl bg-white text-black font-bold text-sm tracking-[0.15em] uppercase flex items-center justify-center gap-2">Issue My Face Card <ArrowRight className="w-4 h-4" /></button>
+            <button onClick={analyze} className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 text-black font-extrabold text-sm shadow-[0_0_25px_rgba(251,191,36,0.45)] tracking-[0.15em] uppercase flex items-center justify-center gap-2">Issue My Face Card <ArrowRight className="w-4 h-4" /></button>
           </div>
         )}
         {step === "analyzing" && (<div className="py-24 text-center space-y-3"><div className="w-10 h-10 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto" /><p className="text-xs tracking-[0.2em] uppercase text-zinc-300">AI Vision Analyzing...</p></div>)}
         {step === "result" && (
           <div className="space-y-4">
-            <div className="rounded-3xl p-6 bg-gradient-to-br from-zinc-900 via-black to-zinc-950 border border-zinc-700 space-y-4">
+            <div className="rounded-3xl p-6 bg-gradient-to-br from-zinc-900 via-[#09090B] to-black border border-amber-400/70 shadow-[0_10px_45px_rgba(212,175,55,0.3)] space-y-4">
               <div className="flex justify-between items-center border-b border-zinc-800 pb-3"><div><p className="text-[10px] text-zinc-400">MEMBER STATUS</p><p className="text-sm font-bold tracking-[0.15em]">{r.cardStatus || "NEVER DECLINES"}</p></div><Crown className="w-6 h-6 text-zinc-300" /></div>
               <div className="grid grid-cols-2 gap-4">
                 <div><p className="text-[10px] text-zinc-400">CURRENT SCORE</p><p className="text-4xl font-extrabold">{r.currentScore || 86}<span className="text-sm text-zinc-500">/100</span></p></div>
                 <div className="border-l border-zinc-800 pl-4"><p className="text-[10px] text-zinc-400">POTENTIAL</p><p className="text-4xl font-extrabold text-zinc-300">{r.potentialScore || 95}</p></div>
               </div>
-              <div className="space-y-1.5 pt-2 border-t border-zinc-800 text-xs">
+              {r.aiVerdict && <div className="bg-amber-500/10 border border-amber-400/35 rounded-xl p-3 text-xs text-amber-100 italic">"{r.aiVerdict}"</div>}<div className="space-y-1.5 pt-2 border-t border-zinc-800 text-xs">
                 <div className="flex justify-between"><span className="text-zinc-400">PERSONAL COLOR</span><span className="font-semibold">{r.personalColor?.season || "Cool Winter"} • {r.personalColor?.bestMetal || "Silver"}</span></div>
                 <div className="flex justify-between"><span className="text-zinc-400">NATURAL MUSE</span><span className="font-semibold">{r.naturalStyleMuse?.name || "Icon"} ({r.naturalStyleMuse?.match || 88}%)</span></div>
                 {r.targetMuseMatch && <div className="flex justify-between"><span className="text-zinc-400">TARGET MATCH</span><span className="font-semibold text-emerald-400">{r.targetMuseMatch.match}%</span></div>}
@@ -112,9 +112,9 @@ export function FaceCardApp() {
                 <p><strong>1. Fit Specs:</strong> {bp.silhouetteAndFitRecipe || "Tailored monochrome proportions"}</p>
                 <p><strong>2. Salon Card:</strong> {bp.barberOrderCard || "Textured French crop"}</p>
                 <p><strong>3. Color & Grooming:</strong> {bp.makeupAndGroomingGuide || "925 Silver & clean brow arch"}</p>
-                <p><strong>4. Target Bridge:</strong> {bp.targetMuseBridge || "Refined silhouette alignment"}</p>
+                <p><strong>4. Never Buy (NG):</strong> {bp.strictAvoidList || "Oversized drop-shoulders"}</p><p><strong>5. 7-Day Glow Up:</strong> {bp.sevenDayGlowUp || "Day 1-2: Brows | Day 3-4: Hair | Day 5-7: Fit"}</p><p><strong>6. Target Bridge:</strong> {bp.targetMuseBridge || "Refined silhouette alignment"}</p>
               </div>
-              {!unlocked && <a href={STRIPE} className="block text-center w-full py-3 rounded-xl bg-white text-black font-bold text-xs uppercase">Unlock Now ($4.99)</a>}
+              {!unlocked && <a href={STRIPE} className="block text-center w-full py-3 rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 text-black font-extrabold text-xs shadow-[0_0_20px_rgba(251,191,36,0.35)] uppercase">Unlock Now ($4.99)</a>}
             </div>
             <button onClick={() => setStep("input")} className="w-full py-2 text-xs text-zinc-400 underline">Scan Another Photo</button>
           </div>
